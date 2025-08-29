@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Registration Form-2025</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        height: 100vh;
+        background: skyblue;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      html {
+        font-size: 16px;
+      }
+      .form-container {
+        padding: 2rem 2rem;
+        background: #fff;
+        text-align: center;
+        width: 320px;
+        border-radius: 0.5rem;
+      }
+      .form-container h2 {
+        font-size: 2rem;
+      }
+      .registerForm {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+      .registerForm input {
+        /* width: 100%; */
+        font-size: 0.8rem;
+        padding: 10px;
+        margin: 8px 0;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+      }
+      .registerForm input:focus {
+        border: 2px solid #6c63ff;
+        outline: none;
+      }
+      button {
+        width: 100%;
+        padding: 10px;
+        margin-top: 10px;
+        background: #6c63ff;
+        color: #fff;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 16px;
+      }
+
+      button:hover {
+        background: #574fd6;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="form-container">
+      <h2>Register</h2>
+      <form id="registerForm" class="registerForm">
+        <input type="text" id="name" placeholder="Enter Full Name" required />
+        <input type="email" id="email" placeholder="Enter Email" required />
+        <input
+          type="password"
+          id="password"
+          placeholder="Enter Password"
+          required
+        />
+        <input
+          type="password"
+          id="confirmPassword"
+          placeholder="Confirm Password"
+          required
+        />
+        <button type="submit">Register</button>
+      </form>
+    </div>
+
+    <!-- script for Form Registration. -->
+    <script>
+      document
+        .getElementById("registerForm")
+        .addEventListener("submit", function (event) {
+          event.preventDefault();
+
+          let name = document.getElementById("name").value;
+          let Email = document.getElementById("email").value;
+          let Password = document.getElementById("password").value;
+          let Conf_Pass = document.getElementById("confirmPassword").value;
+
+          // Password validation rules
+          /*He apan strong password banvnya sathi karto.*/
+          let passwordRegex =
+            /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
+
+          if (Password !== Conf_Pass) {
+            alert("Passwords do not match ❌");
+            return;
+          }
+
+          if (!passwordRegex.test(Password)) {
+            alert(
+              "❌ Password must be at least 8 characters long, include uppercase, lowercase, number, and a special symbol."
+            );
+            return;
+          }
+
+          // temporary storage in browser (localStorage)
+
+          let user = {
+            name: name,
+            email: Email,
+            password: Password,
+          };
+
+          localStorage.setItem("userData", JSON.stringify(user));
+
+          alert(
+            "Registration Successful ✅ (data stored in browser localStorage)"
+          );
+        });
+    </script>
+  </body>
+</html>

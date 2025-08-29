@@ -1,0 +1,59 @@
+Form code ahe aaly javal
+
+
+script pahu---
+    document.getElementById("registerForm").addEventListener("submit", function(event){
+            <!-- code -->
+    })
+
+1-document.getElementById("registerForm")- he kay kartay ki 'rgitsterform' form ahe tya id la sodat ahe.
+2-.addEventListener("submit", function(event){
+            <!-- code -->
+    })  ----- tr ithe pahile tr jevha user submit vr click karel tevha function run hoil.
+3-event.preventDefault(); काय घडतं form submit झाल्यावर?
+
+Normal HTML madhe user ne form fill kela ani submit button click kela,
+
+तेव्हा browser automatically page refresh karto ani form data server कडे पाठवतो.
+
+उदा. खालील form असेल तर:
+
+<form action="submit.php">
+  <input type="text" name="username">
+  <button type="submit">Submit</button>
+</form>
+
+
+➡️ Button click केले की page refresh होऊन submit.php कडे data जातो.
+
+🔹 आपल्याला refresh नको का?
+
+आपण फक्त JavaScript मधूनच check करतो (जसे password match आहे का, fields रिकामे आहेत का).
+
+Refresh झाला तर आपला JavaScript code execute होण्याआधीच पेज reset होईल.
+
+म्हणून आपल्याला हे default वागणं थांबवायचं असतं.
+
+🔹 event.preventDefault(); कसं काम करतं?
+
+event = submit event object (form submit झाला हे सांगतं).
+
+.preventDefault() म्हणजे "default action करू नकोस" असं सांगणं.
+
+👉 सोप्या भाषेत:
+{Form submit झाल्यावर browser page refresh करू नको, मला माझा JavaScript चालू द्यायचा आहे.}
+
+4- let name=document.getElementById("name").value;
+            let Email=document.getElementById("email").value;
+            let Password=document.getElementById("password").value;
+            let Conf_Pass=document.getElementById("confirmPassword").value;  he tr partek fild value access artoy apan.
+5- let passwordRegex =
+            /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
+
+
+ if (!passwordRegex.test(Password)) {
+            alert(
+              "❌ Password must be at least 8 characters long, include uppercase, lowercase, number, and a special symbol."
+            );
+            return;
+          }
